@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Simple Website</title>
+  <meta name="description" content="A clean, responsive one‑page website made with just HTML & CSS." />
+  <style>
+    :root {
+      --bg: #0f172a;          /* slate-900 */
+      --panel: #111827;       /* gray-900 */
+      --muted: #94a3b8;       /* slate-400 */
+      --text: #e5e7eb;        /* gray-200 */
+      --brand: #22d3ee;       /* cyan-400 */
+      --brand-2: #60a5fa;     /* blue-400 */
+      --ring: rgba(34,211,238,.35);
+      --card: #0b1220;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg), #0b1022 60%, #0a0f1f);
+      line-height: 1.6;
+    }
+
+    /* Layout helpers */
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    section { padding: 80px 0; }
+    .grid {
+      display: grid; gap: 24px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(17,24,39,.7);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(148,163,184,.15);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand { font-weight: 700; letter-spacing: .5px; }
+    .brand span { color: var(--brand); }
+    nav a {
+      text-decoration: none; color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-size: 14px;
+    }
+    nav a:hover, nav a:focus { outline: none; background: rgba(148,163,184,.12); }
+
+    /* Hero */
+    .hero { padding: 96px 0 72px; }
+    .hero .title {
+      font-size: clamp(28px, 5vw, 48px); line-height: 1.15; margin: 0 0 10px;
+    }
+    .hero .subtitle { color: var(--muted); margin: 0 0 24px; }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      border: 0; background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: #001018; font-weight: 700; padding: 12px 18px; border-radius: 12px;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, .18);
+    }
+    .btn.secondary { background: transparent; color: var(--text); border: 1px solid rgba(148,163,184,.3); box-shadow: none; }
+    .btn:focus { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+    /* Feature cards */
+    .cards { gap: 16px; }
+    .card {
+      grid-column: span 4;
+      background: linear-gradient(180deg, var(--card), #0a1326); border: 1px solid rgba(148,163,184,.12);
+      border-radius: 16px; padding: 20px; min-height: 140px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(96,165,250,.35); }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Projects */
+    .project {
+      grid-column: span 4; display: flex; flex-direction: column; gap: 10px;
+      background: linear-gradient(180deg, #0b1220, #0b152b);
+      border: 1px solid rgba(148,163,184,.14); border-radius: 16px; overflow: hidden;
+    }
+    .project img { width: 100%; height: 180px; object-fit: cover; }
+    .project .p-body { padding: 14px; }
+    .tag { font-size: 12px; padding: 4px 8px; border-radius: 999px; border: 1px solid rgba(148,163,184,.25); display: inline-block; }
+
+    /* Contact */
+    form { display: grid; gap: 12px; }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,.25);
+      background: #0a1222; color: var(--text);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    label { font-size: 14px; color: var(--muted); }
+
+    /* Footer */
+    footer { padding: 36px 0; color: var(--muted); border-top: 1px solid rgba(148,163,184,.15); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .card, .project { grid-column: span 6; }
+    }
+    @media (max-width: 560px) {
+      nav { display: none; }
+      .card, .project { grid-column: span 12; }
+      .hero { padding-top: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Primary">
+      <div class="brand">My<span>Site</span></div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container">
+      <h1 class="title">Build a clean website with only HTML & CSS</h1>
+      <p class="subtitle">This starter template is fully responsive, accessible, and easy to customize. No frameworks, no JS required.</p>
+      <div class="cta-row">
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn secondary" href="#about">Learn More</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Features -->
+  <section id="about">
+  <div class="container">
+    <h2>Why this template?</h2>
+    <div class="grid">
+
+      <!-- Card 1 -->
+      <div class="card">
+        <h3>Semantic HTML</h3>
+        <p>Uses proper headings, landmarks, and alt text for better accessibility and SEO.</p>
+        <ul>
+          <li>✔ Better search engine ranking</li>
+          <li>✔ Screen-reader friendly</li>
+          <li>✔ Easier to maintain</li>
+        </ul>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card">
+        <h3>Responsive by default</h3>
+        <p>Fluid layout with CSS grid and media queries. Looks good on phones to desktops.</p>
+        <ul>
+          <li>✔ Mobile-first design</li>
+          <li>✔ Works across all screen sizes</li>
+          <li>✔ No extra frameworks required</li>
+        </ul>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card">
+        <h3>Easy to customize</h3>
+        <p>Change colors and spacing via CSS variables. Swap text and images as you like.</p>
+        <ul>
+          <li>✔ Update styles in seconds</li>
+          <li>✔ Simple, clean CSS variables</li>
+          <li>✔ Flexible for personal or business use</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Projects -->
+<section id="projects" aria-labelledby="projects-title">
+  <div class="container">
+    <h2 id="projects-title">Projects</h2>
+    <div class="grid" role="list">
+      <!-- Project 1 -->
+  <div class="project" onclick="openModal('modal1')">
+  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200" 
+       alt="Laptop with code editor">
+  <div class="p-body">
+    <div class="tag">HTML • CSS</div>
+    <h3>Landing Page Project</h3>
+    <p>A responsive landing page built using HTML and CSS.</p>
+    <ul>
+      <li>
+        ✔ <strong>Responsive layout</strong>  
+        <br>Adapts seamlessly to mobiles, tablets, and desktops using CSS Grid and media queries.
+      </li>
+      <li>
+        ✔ <strong>Clean and modern UI</strong>  
+        <br>Minimal design with clear typography and balanced spacing for a professional look.
+      </li>
+      <li>
+        ✔ <strong>SEO optimized</strong>  
+        <br>Uses semantic HTML, meta tags, and fast-loading images for better search rankings.
+      </li>
+    </ul>
+    <p><a href="https://www.youtube.com/" target="_blank">View Full Project →</a></p>
+  </div>
+</div>
+
+
+    
+
+
+      <!-- Project 2 -->
+      <article class="project" role="listitem" onclick="openModal('modal2')">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" 
+             alt="Developer workspace with multiple screens" />
+        <div class="p-body">
+          <div class="tag">Portfolio</div>
+          <h3>Personal Portfolio</h3>
+          <p>Showcase your skills, work, and contact info in one place.</p>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project" role="listitem" onclick="openModal('modal3')">
+        <img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?q=80&w=1200&auto=format&fit=crop" 
+             alt="Abstract shapes and UI elements" />
+        <div class="p-body">
+          <div class="tag">UI</div>
+          <h3>Components Gallery</h3>
+          <p>A collection of buttons, cards, and sections you can reuse.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= Modals ================= -->
+
+<!-- Modal 1 -->
+<div id="modal1" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal1')">&times;</span>
+    <h2>Landing Page Project</h2>
+    <p>A responsive landing page built using HTML and CSS.</p>
+    <ul>
+      <li>✔ Responsive layout</li>
+      <li>✔ Clean and modern UI</li>
+      <li>✔ SEO optimized</li>
+    </ul>
+    <p><a href="https://www.youtube.com/" target="_blank">View Full Project →</a></p>
+  </div>
+</div>
+
+<!-- Modal 2 -->
+<div id="modal2" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal2')">&times;</span>
+    <h2>Personal Portfolio Project</h2>
+    <p>Showcase your skills, projects, and contact info in one professional portfolio site.</p>
+    <ul>
+      <li>✔ About section</li>
+      <li>✔ Projects showcase</li>
+      <li>✔ Contact form</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Modal 3 -->
+<div id="modal3" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal3')">&times;</span>
+    <h2>Components Gallery Project</h2>
+    <p>A reusable collection of UI components such as buttons, cards, and navigation bars.</p>
+    <ul>
+      <li>✔ Pre-styled buttons</li>
+      <li>✔ Card layouts</li>
+      <li>✔ Responsive sections</li>
+      
+    </ul>
+  </div>
+</div>
+
+
+<!-- Styles -->
+<style>
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Modal Background */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 1000; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  background-color: rgba(0,0,0,0.6); 
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal Box */
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  width: 500px;
+  max-width: 90%;
+  border-radius: 10px;
+  text-align: left;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Close Button */
+.close {
+  float: right;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+
+
+<!-- Script -->
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = "flex";
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+window.onclick = function(event) {
+  document.querySelectorAll(".modal").forEach(modal => {
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  });
+}
+</script>
+
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-title"> <div class="container"> <h2 id="contact-title">Contact</h2> <p class="subtitle">This form uses <code>mailto:</code> so it opens your email app. Replace the address with your own.</p> <form action="mailto:hello@example.com" method="post" enctype="text/plain"> <div> <label for="name">Name</label> <input id="name" name="name" type="text" placeholder="Your name" required /> </div> <div> <label for="email">Email</label> <input id="email" name="email" type="email" placeholder="you@example.com" required /> </div> <div> <label for="message">Message</label> <textarea id="message" name="message" placeholder="How can I help?" required></textarea> </div> <button class="btn" type="submit">Send</button> </form> </div> </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> AJAZ. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer without needing any external JS
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
